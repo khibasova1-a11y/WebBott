@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web технологиялар чат-боты</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+    #chat { border: 1px solid #ccc; background: #fff; padding: 10px; width: 100%; max-width: 400px; height: 400px; overflow-y: auto; margin-bottom: 10px; border-radius: 8px; }
+    #userInput { width: 70%; padding: 8px; border-radius: 5px; border: 1px solid #ccc; }
+    #sendBtn { padding: 8px 12px; border-radius: 5px; border: none; background: #4CAF50; color: white; cursor: pointer; }
+    .user { color: blue; margin: 5px 0; }
+    .bot { color: green; margin: 5px 0; }
+  </style>
+</head>
+<body>
+  <h2>Web технологиялар чат-боты</h2>
+  <div id="chat"></div>
+  <input type="text" id="userInput" placeholder="Сұрағыңызды жазыңыз">
+  <button id="sendBtn">Жіберу</button>
+
+  <script>
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    // Толық Web технологиялар білім базасы
+    const knowledgeBase = {
+      "HTML дегеніміз не?": "HTML – веб-беттерді құру үшін қолданылатын белгілеу тілі.",
+      "CSS дегеніміз не?": "CSS – веб-беттердің стилін анықтайтын тіл.",
+      "JavaScript дегеніміз не?": "JavaScript – веб-беттерде интерактивтілік жасауға арналған тіл.",
+      "HTTP дегеніміз не?": "HTTP – веб-сервер мен браузер арасындағы деректерді жіберу протоколы.",
+      "URL дегеніміз не?": "URL – веб-ресурсқа адрес беретін мекенжай.",
+      "DOM дегеніміз не?": "DOM – веб-бет құрылымын JavaScript арқылы басқаруға мүмкіндік беретін объект моделі.",
+      "JSON дегеніміз не?": "JSON – деректерді сақтауға және жіберуге арналған формат (JavaScript Object Notation).",
+      "Web сервер дегеніміз не?": "Web сервер – веб-беттерді клиентке жеткізетін бағдарлама немесе компьютер.",
+      "HTTP GET дегеніміз не?": "GET – серверден деректерді алу үшін қолданылатын HTTP әдісі.",
+      "HTTP POST дегеніміз не?": "POST – серверге деректерді жіберу үшін қолданылатын HTTP әдісі."
+    };
+
+    function addMessage(text, sender) {
+      const msg = document.createElement("p");
+      msg.textContent = sender + ": " + text;
+      msg.className = sender === "Сіз" ? "user" : "bot";
+      chat.appendChild(msg);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function sendMessage() {
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      addMessage(userText, "Сіз");
+
+      if (knowledgeBase[userText]) {
+        addMessage(knowledgeBase[userText], "Бот");
+      } else {
+        addMessage("Кешіріңіз, мен бұл сұраққа жауап білмеймін.", "Бот");
+      }
+
+      input.value = "";
+      input.focus();
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    input.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>
